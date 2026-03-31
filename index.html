@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cool Flow | Acoustic Collective | Danao City, Cebu</title>
+  <meta name="description" content="Cool Flow - Premier acoustic collective from Danao City, Cebu. Featuring Burn Larido and Mark Kim. Raw acoustic sessions, covers, and originals. Bookings: 0915 510 7130." />
+  <meta name="keywords" content="Cool Flow, Burn Larido, Mark Kim, acoustic covers, Cebu music, Danao City, Rosemont Hills Montessori, acoustic collective, OPM covers" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #020202;
+      --bg-secondary: #050505;
+      --bg-tertiary: #0a0a0a;
+      --bg-card: #0f0f0f;
+      --accent: #d4a373;
+      --accent-light: #e9c46a;
+      --accent-dark: #bc6c25;
+      --glass: rgba(255, 255, 255, 0.02);
+      --glass-strong: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.06);
+      --border-hover: rgba(212, 163, 115, 0.3);
+      --text: #ffffff;
+      --text-secondary: #e5e5e5;
+      --muted: #737373;
+      --muted-dark: #404040;
+      --glow: rgba(212, 163, 115, 0.15);
+      --glow-strong: rgba(212, 163, 115, 0.4);
+      --gradient-gold: linear-gradient(135deg, #d4a373 0%, #e9c46a 50%, #d4a373 100%);
+      --gradient-dark: linear-gradient(180deg, rgba(2,2,2,0) 0%, var(--bg) 100%);
+      --shadow-elevated: 0 30px 60px -15px rgba(0, 0, 0, 0.9);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      font-size: 16px;
+    }
+    
+    body { 
+      background-color: var(--bg); 
+      color: var(--text); 
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; 
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      cursor: none;
+    }
+
+    /* Custom Cursor System */
+    .cursor-main {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s var(--ease-out-expo), 
+                  height 0.3s var(--ease-out-expo),
+                  background 0.3s ease,
+                  border-color 0.3s ease,
+                  mix-blend-mode 0.3s ease;
+      mix-blend-mode: difference;
+    }
+    
+    .cursor-main.hover {
+      width: 80px;
+      height: 80px;
+      background: rgba(212, 163, 115, 0.1);
+      border-color: transparent;
+      backdrop-filter: blur(2px);
+    }
+    
+    .cursor-main.click {
+      transform: translate(-50%, -50%) scale(0.85);
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-trail {
+      position: fixed;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(212, 163, 115, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+
+    @media (pointer: coarse) {
+      .cursor-main, .cursor-dot, .cursor-trail { display: none; }
+      body { cursor: auto; }
+    }
+
+    /* Film Grain Overlay */
+    .grain {
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      right: -50%;
+      bottom: -50%;
+      width: 200%;
+      height: 200%;
+      background: transparent url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E") repeat;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.03;
+      animation: grain 0.5s steps(6) infinite;
+    }
+
+    @keyframes grain {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-2%, -2%); }
+      20% { transform: translate(2%, 2%); }
+      30% { transform: translate(-1%, 1%); }
+      40% { transform: translate(1%, -1%); }
+      50% { transform: translate(-2%, 2%); }
+      60% { transform: translate(2%, -2%); }
+      70% { transform: translate(-1%, -1%); }
+      80% { transform: translate(1%, 1%); }
+      90% { transform: translate(-2%, -1%); }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { 
+      background: var(--border); 
+      border-radius: 3px; 
+      transition: background 0.3s;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* Selection */
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Typography */
+    .font-display { font-family: 'Playfair Display', serif; }
+    
+    .text-gradient {
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.6s var(--ease-out-expo);
+      background: transparent;
+    }
+    
+    .nav.visible {
+      background: rgba(2, 2, 2, 0.9);
+      backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 48px;
+    }
+
+    .nav-logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -2px;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.4s var(--ease-out-expo);
+    }
+
+    .nav-link:hover { color: var(--text); }
+    .nav-link:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 28px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-out-expo);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--glow);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 1001;
+      padding: 10px;
+      background: transparent;
+      border: none;
+    }
+
+    .mobile-menu-btn span {
+      width: 28px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.4s var(--ease-out-expo);
+      transform-origin: center;
+    }
+
+    .mobile-menu-btn.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .mobile-menu-btn.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    @media (max-width: 1024px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(2, 2, 2, 0.98);
+        backdrop-filter: blur(30px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+      .nav-links.active { opacity: 1; pointer-events: all; }
+      .nav-link { font-size: 1.5rem; }
+      .mobile-menu-btn { display: flex; }
+      .nav { padding: 20px 24px; }
+      .nav.visible { padding: 16px 24px; }
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.3) brightness(0.25) contrast(1.3);
+      transform: scale(1.1);
+      animation: heroZoom 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.1); }
+      to { transform: scale(1.25); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 50% 50%, transparent 0%, var(--bg) 100%),
+        linear-gradient(to bottom, rgba(2,2,2,0.4) 0%, transparent 40%, var(--bg) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 1100px;
+      padding: 0 40px;
+    }
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--ease-out-expo) 0.3s forwards;
+    }
+
+    .hero-location::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(4.5rem, 16vw, 12rem);
+      font-weight: 900;
+      letter-spacing: -10px;
+      line-height: 0.85;
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+
+    .hero-title-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-title-text {
+      display: block;
+      background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,0.6) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transform: translateY(100%);
+      opacity: 0;
+      animation: titleReveal 1.4s var(--ease-out-expo) 0.6s forwards;
+    }
+
+    @keyframes titleReveal {
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .hero-subtitle {
+      font-size: 1.35rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--ease-out-expo) 1s forwards;
+      font-weight: 300;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-out-expo) 1.2s forwards;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--ease-out-expo) 1.4s forwards;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 40px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.4s var(--ease-out-expo);
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--gradient-gold);
+      color: var(--bg);
+      box-shadow: 0 10px 40px rgba(212, 163, 115, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px rgba(212, 163, 115, 0.4);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-out-expo) 2s forwards;
+    }
+
+    .scroll-text {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 30%;
+      background: var(--accent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollDown {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(400%); }
+    }
+
+    /* Section Base */
+    section { position: relative; width: 100%; }
+    
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 24px; }
+      .hero-title { letter-spacing: -4px; }
+      .hero-stats { gap: 24px; }
+      .hero-stat-value { font-size: 1.8rem; }
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 80px;
+      position: relative;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s var(--ease-out-expo);
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 48px;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.8s var(--ease-out-expo);
+    }
+
+    .section-header.in-view .section-eyebrow {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header.in-view .section-eyebrow::before {
+      width: 64px;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -3px;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s var(--ease-out-expo) 0.1s;
+    }
+
+    .section-header.in-view .section-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 1.2rem;
+      max-width: 650px;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s var(--ease-out-expo) 0.2s;
+    }
+
+    .section-header.in-view .section-subtitle {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Intro/About Section */
+    .intro-section {
+      padding: 160px 0;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .intro-content h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 32px;
+      color: var(--text);
+    }
+
+    .intro-text {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 2;
+      margin-bottom: 32px;
+    }
+
+    .intro-highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .intro-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 48px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .intro-detail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    .intro-detail-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+    }
+
+    .intro-detail-value {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .intro-visual {
+      position: relative;
+      height: 600px;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .intro-visual-bg {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-visual-text {
+      font-size: 8rem;
+      font-weight: 900;
+      color: var(--glass-strong);
+      letter-spacing: -10px;
+    }
+
+    @media (max-width: 1024px) {
+      .intro-grid { grid-template-columns: 1fr; gap: 60px; }
+      .intro-visual { height: 400px; }
+      .intro-visual-text { font-size: 5rem; }
+    }
+
+    /* Artists Section */
+    .artists-section {
+      padding: 160px 0;
+      background: var(--bg-secondary);
+      position: relative;
+    }
+
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+
+    .artist-card {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      overflow: hidden;
+      transition: all 0.6s var(--ease-out-expo);
+      transform-style: preserve-3d;
+    }
+
+    .artist-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .artist-header {
+      padding: 48px 48px 32px;
+      position: relative;
+      background: linear-gradient(135deg, rgba(212,163,115,0.05) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .artist-avatar {
+      width: 100px;
+      height: 100px;
+      background: var(--glass-strong);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 24px;
+      border: 2px solid var(--border);
+    }
+
+    .artist-name {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .artist-role {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .artist-body {
+      padding: 32px 48px 48px;
+    }
+
+    .artist-bio {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 32px;
+      font-size: 1rem;
+    }
+
+    .artist-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .artist-meta-item {
+      text-align: center;
+    }
+
+    .artist-meta-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text);
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .artist-meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+    }
+
+    .artist-social {
+      position: absolute;
+      top: 48px;
+      right: 48px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .artist-social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.3s var(--ease-out-expo);
+      font-size: 0.85rem;
+    }
+
+    .artist-social-link:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 968px) {
+      .artists-grid { grid-template-columns: 1fr; }
+      .artist-header, .artist-body { padding: 32px; }
+      .artist-name { font-size: 1.8rem; }
+      .artist-meta { grid-template-columns: 1fr; gap: 16px; }
+      .artist-meta-item { display: flex; justify-content: space-between; align-items: center; }
+    }
+
+    /* Videos Section */
+    .videos-section {
+      padding: 160px 0;
+      background: var(--bg);
+    }
+
+    .video-filters {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      padding: 14px 32px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .filter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-out-expo);
+      z-index: 0;
+    }
+
+    .filter-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .filter-btn:hover::before,
+    .filter-btn.active::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 32px;
+    }
+
+    .video-card {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.5s var(--ease-out-expo);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .video-card.hidden {
+      display: none;
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    }
+
+    .video-thumbnail {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg-tertiary);
+    }
+
+    .video-thumbnail img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.6s var(--ease-out-expo);
+      filter: brightness(0.7);
+    }
+
+    .video-card:hover .video-thumbnail img {
+      transform: scale(1.1);
+      filter: brightness(0.5);
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      width: 80px;
+      height: 80px;
+      background: var(--gradient-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.4s var(--ease-out-expo);
+      box-shadow: 0 10px 40px rgba(212, 163, 115, 0.4);
+    }
+
+    .play-button::after {
+      content: '▶';
+      color: var(--bg);
+      font-size: 1.5rem;
+      margin-left: 5px;
+    }
+
+    .video-card:hover .play-button {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .video-duration {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(0,0,0,0.8);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .video-info {
+      padding: 28px;
+    }
+
+    .video-meta-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .video-category {
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .video-date {
+      color: var(--muted-dark);
+      font-size: 0.8rem;
+    }
+
+    .video-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 3.2rem;
+    }
+
+    .video-stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .video-views {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .video-artist {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 640px) {
+      .videos-grid { grid-template-columns: 1fr; }
+      .video-filters { justify-content: center; }
+    }
+
+    /* Clips Section */
+    .clips-section {
+      padding: 120px 0 160px;
+      background: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .clips-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+    }
+
+    .clips-scroll-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .clips-scroll {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding: 20px 0 40px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      margin: 0 -48px;
+      padding: 20px 48px 40px;
+    }
+
+    .clips-scroll::-webkit-scrollbar { display: none; }
+
+    .clip-card {
+      flex: 0 0 280px;
+      scroll-snap-align: start;
+      background: var(--bg);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.4s var(--ease-out-expo);
+      cursor: pointer;
+    }
+
+    .clip-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .clip-thumbnail {
+      position: relative;
+      width: 100%;
+      padding-bottom: 177.77%;
+      overflow: hidden;
+      background: var(--bg-tertiary);
+    }
+
+    .clip-thumbnail img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+
+    .clip-card:hover .clip-thumbnail img {
+      transform: scale(1.05);
+    }
+
+    .clip-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(212, 163, 115, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all 0.3s;
+      font-size: 1.2rem;
+      color: var(--bg);
+    }
+
+    .clip-card:hover .clip-play {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .clip-info {
+      padding: 24px;
+    }
+
+    .clip-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clip-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clip-views {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .clip-type {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      background: var(--glass);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* Originals Section */
+    .originals-section {
+      padding: 160px 0;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-secondary) 50%, var(--bg) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .originals-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 1000px;
+      height: 1000px;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .original-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 48px;
+      transition: all 0.5s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .original-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-gold);
+      transform: scaleX(0);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .original-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+
+    .original-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .original-badge {
+      display: inline-block;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .original-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .original-desc {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .original-versions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .original-version {
+      padding: 10px 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--text);
+      transition: all 0.3s;
+    }
+
+    .original-version:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 968px) {
+      .originals-grid { grid-template-columns: 1fr; }
+      .original-card { padding: 32px; }
+    }
+
+    /* Booking Section */
+    .booking-section {
+      padding: 120px 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .booking-content h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 24px;
+      letter-spacing: -2px;
+    }
+
+    .booking-text {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+
+    .booking-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .booking-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .booking-item:hover {
+      border-color: var(--accent);
+      transform: translateX(10px);
+    }
+
+    .booking-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--glass);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .booking-info h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .booking-info p, .booking-info a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .booking-visual {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212,163,115,0.05) 0%, transparent 100%);
+    }
+
+    .booking-phone {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      letter-spacing: -2px;
+    }
+
+    .booking-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 968px) {
+      .booking-grid { grid-template-columns: 1fr; gap: 48px; }
+      .booking-phone { font-size: 2rem; }
+    }
+
+    /* Footer */
+    .footer {
+      padding: 80px 0 40px;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 64px;
+      margin-bottom: 64px;
+    }
+
+    .footer-brand {
+      max-width: 320px;
+    }
+
+    .footer-logo {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -3px;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .footer-tagline {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1rem;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 32px;
+    }
+
+    .footer-heading {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-social {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.4s var(--ease-out-expo);
+      font-size: 1.1rem;
+    }
+
+    .footer-social:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    .footer-bottom {
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-copyright {
+      color: var(--muted-dark);
+      font-size: 0.85rem;
+    }
+
+    .footer-location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 968px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+      .footer-brand { grid-column: span 2; max-width: 100%; }
+    }
+
+    @media (max-width: 640px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: span 1; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* Video Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 2, 2, 0.98);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16/9;
+      position: relative;
+      transform: scale(0.9);
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .modal.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -60px;
+      right: 0;
+      width: 48px;
+      height: 48px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: var(--bg);
+      transform: rotate(90deg);
+      border-color: var(--accent);
+    }
+
+    .modal iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s var(--ease-out-expo);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Loading Screen */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-text {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 12px;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      overflow: hidden;
+    }
+
+    .loader-bar {
+      width: 160px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loader-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      animation: loadProgress 2.5s ease-in-out forwards;
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0; }
+      50% { width: 40%; }
+      100% { width: 100%; }
+    }
+
+    /* Utility Classes */
+    .text-center { text-align: center; }
+    .mb-0 { margin-bottom: 0; }
+    
+    @media (max-width: 768px) {
+      .section-title { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-text">COOL FLOW</div>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-main" id="cursorMain"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Film Grain -->
+  <div class="grain"></div>
+
+  <!-- Video Modal -->
+  <div class="modal" id="videoModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <iframe id="modalIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <a href="#" class="nav-logo" data-cursor>COOL FLOW</a>
+    
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" class="nav-link" data-cursor>About</a></li>
+      <li><a href="#artists" class="nav-link" data-cursor>Artists</a></li>
+      <li><a href="#videos" class="nav-link" data-cursor>Videos</a></li>
+      <li><a href="#originals" class="nav-link" data-cursor>Originals</a></li>
+      <li><a href="#booking" class="nav-link" data-cursor>Booking</a></li>
+      <li><a href="#booking" class="nav-cta" data-cursor>Contact</a></li>
+    </ul>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" data-cursor aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="home">
+    <div class="hero-bg">
+      <iframe 
+        class="hero-video" 
+        src="https://www.youtube.com/embed/Qw-fSrTHycY?autoplay=1&mute=1&controls=0&loop=1&playlist=Qw-fSrTHycY&start=10&rel=0&vq=hd1080" 
+        allow="autoplay; encrypted-media" 
+        title="Cool Flow Background">
+      </iframe>
+    </div>
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+      <div class="hero-location">Danao City, Cebu</div>
+      <h1 class="hero-title">
+        <span class="hero-title-line">
+          <span class="hero-title-text">COOL</span>
+        </span>
+        <span class="hero-title-line">
+          <span class="hero-title-text">FLOW</span>
+        </span>
+      </h1>
+      <p class="hero-subtitle">
+        Premier acoustic collective from the heart of Cebu. 
+        Raw sound, honest vocals, and intimate sessions by Burn Larido and Mark Kim.
+      </p>
+      
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">4.3K+</span>
+          <span class="hero-stat-label">Subscribers</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">93</span>
+          <span class="hero-stat-label">Videos</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">20K</span>
+          <span class="hero-stat-label">Top Views</span>
+        </div>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#videos" class="btn btn-primary" data-cursor>Watch Performances</a>
+        <a href="#booking" class="btn btn-secondary" data-cursor>Book Now</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- Intro/About Section -->
+  <section class="intro-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">The Collective</div>
+        <h2 class="section-title">Students of Rosemont Hills<br>Montessori College</h2>
+        <p class="section-subtitle">Based in Danao City, Cebu, Philippines. Performing at resto bars, weddings, and special occasions.</p>
+      </div>
+
+      <div class="intro-grid">
+        <div class="intro-content reveal">
+          <h3>Raw Acoustic Excellence from Cebu</h3>
+          <p class="intro-text">
+            Cool Flow is a premier acoustic collective hailing from <span class="intro-highlight">Danao City, Cebu</span>. 
+            Founded by students of Rosemont Hills Montessori College, the group has evolved from school performances 
+            to professional acoustic sessions, captivating audiences across the island with their stripped-down, 
+            honest interpretations of contemporary and classic hits.
+          </p>
+          <p class="intro-text">
+            Led by vocalists <span class="intro-highlight">Burn Larido</span> and <span class="intro-highlight">Mark Kim</span>, 
+            Cool Flow specializes in acoustic covers that showcase technical precision and emotional depth. 
+            Their most popular cover, <em>"Raining in Manila"</em> by Lola Amour, has garnered over 20,000 views, 
+            while their original composition <em>"Candy Mountains"</em> demonstrates their songwriting capabilities.
+          </p>
+          
+          <div class="intro-details">
+            <div class="intro-detail">
+              <span class="intro-detail-label">Founded</span>
+              <span class="intro-detail-value">Danao City, Cebu</span>
+            </div>
+            <div class="intro-detail">
+              <span class="intro-detail-label">Education</span>
+              <span class="intro-detail-value">Rosemont Hills Montessori College</span>
+            </div>
+            <div class="intro-detail">
+              <span class="intro-detail-label">Members</span>
+              <span class="intro-detail-value">Burn Larido, Mark Kim & Students</span>
+            </div>
+            <div class="intro-detail">
+              <span class="intro-detail-label">Genre</span>
+              <span class="intro-detail-value">Acoustic / Covers / OPM</span>
+            </div>
+            <div class="intro-detail">
+              <span class="intro-detail-label">Booking</span>
+              <span class="intro-detail-value">0915 510 7130</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-visual reveal">
+          <div class="intro-visual-bg">
+            <div class="intro-visual-text">CF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artists Section -->
+  <section class="artists-section" id="artists">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Meet The Artists</div>
+        <h2 class="section-title">Featured Performers</h2>
+        <p class="section-subtitle">The voices and guitars behind Cool Flow's signature acoustic sound.</p>
+      </div>
+
+      <div class="artists-grid">
+        <!-- Burn Larido -->
+        <div class="artist-card reveal" data-cursor>
+          <div class="artist-header">
+            <div class="artist-social">
+              <a href="#" class="artist-social-link" data-cursor aria-label="Instagram">IG</a>
+              <a href="#" class="artist-social-link" data-cursor aria-label="YouTube">YT</a>
+              <a href="#" class="artist-social-link" data-cursor aria-label="Facebook">FB</a>
+            </div>
+            <div class="artist-avatar">🎸</div>
+            <h3 class="artist-name">Burn Larido</h3>
+            <div class="artist-role">Lead Vocalist & Guitarist</div>
+          </div>
+          <div class="artist-body">
+            <p class="artist-bio">
+              The primary voice of Cool Flow, Burn Larido brings technical precision and emotional depth to every session. 
+              From Lukas Graham's "7 Years" to Coldplay's "Fix You," his covers showcase a versatile range spanning 
+              pop, rock, and OPM. His rendition of "Raining in Manila" remains the collective's most viewed performance 
+              at over 20,000 views.
+            </p>
+            <div class="artist-meta">
+              <div class="artist-meta-item">
+                <span class="artist-meta-value">15+</span>
+                <span class="artist-meta-label">Covers</span>
+              </div>
+              <div class="artist-meta-item">
+                <span class="artist-meta-value">60K+</span>
+                <span class="artist-meta-label">Total Views</span>
+              </div>
+              <div class="artist-meta-item">
+                <span class="artist-meta-value">4.3K</span>
+                <span class="artist-meta-label">Subscribers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mark Kim -->
+        <div class="artist-card reveal stagger-1" data-cursor>
+          <div class="artist-header">
+            <div class="artist-social">
+              <a href="#" class="artist-social-link" data-cursor aria-label="Instagram">IG</a>
+              <a href="#" class="artist-social-link" data-cursor aria-label="YouTube">YT</a>
+              <a href="#" class="artist-social-link" data-cursor aria-label="Facebook">FB</a>
+            </div>
+            <div class="artist-avatar">🎵</div>
+            <h3 class="artist-name">Mark Kim</h3>
+            <div class="artist-role">Vocalist & Guitarist</div>
+          </div>
+          <div class="artist-body">
+            <p class="artist-bio">
+              Bringing a contemporary indie perspective to the collective, Mark Kim specializes in modern pop and 
+              alternative tracks. His cover of Rex Orange County's "THE SHADE" showcases his ability to interpret 
+              Gen Z anthems with acoustic authenticity. Mark also contributes to Cool Flow's original compositions, 
+              adding fresh melodic ideas to the group's creative process.
+            </p>
+            <div class="artist-meta">
+              <div class="artist-meta-item">
+                <span class="artist-meta-value">10+</span>
+                <span class="artist-meta-label">Covers</span>
+              </div>
+              <div class="artist-meta-item">
+                <span class="artist-meta-value">5K+</span>
+                <span class="artist-meta-label">Total Views</span>
+              </div>
+              <div class="artist-meta-item">
+                <span class="artist-meta-value">500+</span>
+                <span class="artist-meta-label">Engagements</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos Section -->
+  <section class="videos-section" id="videos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Full Sessions</div>
+        <h2 class="section-title">Complete Performances</h2>
+        <p class="section-subtitle">High-fidelity acoustic sessions recorded across Cebu.</p>
+      </div>
+
+      <div class="video-filters">
+        <button class="filter-btn active" data-filter="all" data-cursor><span>All Videos</span></button>
+        <button class="filter-btn" data-filter="burn" data-cursor><span>Burn Larido</span></button>
+        <button class="filter-btn" data-filter="mark" data-cursor><span>Mark Kim</span></button>
+        <button class="filter-btn" data-filter="popular" data-cursor><span>Most Popular</span></button>
+        <button class="filter-btn" data-filter="recent" data-cursor><span>Recent</span></button>
+      </div>
+
+      <div class="videos-grid" id="videosGrid">
+        <!-- Raining in Manila - Most Popular -->
+        <div class="video-card" data-category="burn popular" data-cursor onclick="openModal('a1cikncJrsE')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/a1cikncJrsE/maxresdefault.jpg" alt="Raining in Manila" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">4:32</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">OPM Cover</span>
+              <span class="video-date">2 years ago</span>
+            </div>
+            <h3 class="video-title">Raining in Manila - Lola Amour</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 20,000 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagine -->
+        <div class="video-card" data-category="burn popular" data-cursor onclick="openModal('zc0TtLWwb3k')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/zc0TtLWwb3k/maxresdefault.jpg" alt="Imagine" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">3:15</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">Classic Rock</span>
+              <span class="video-date">3 years ago</span>
+            </div>
+            <h3 class="video-title">Imagine - John Lennon</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 14,000 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- As Long As It Matters -->
+        <div class="video-card" data-category="burn popular" data-cursor onclick="openModal('Mio_wlkL_IU')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/Mio_wlkL_IU/maxresdefault.jpg" alt="As Long As It Matters" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">4:08</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">90s Alternative</span>
+              <span class="video-date">3 years ago</span>
+            </div>
+            <h3 class="video-title">As Long As It Matters - Gin Blossoms</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 11,000 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Until I Found You -->
+        <div class="video-card" data-category="burn popular" data-cursor onclick="openModal('67JeeHhWTEM')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/67JeeHhWTEM/maxresdefault.jpg" alt="Until I Found You" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">3:45</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">Pop Acoustic</span>
+              <span class="video-date">3 years ago</span>
+            </div>
+            <h3 class="video-title">Until I Found You - Stephen Sanchez</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 10,000 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crooked Eyes -->
+        <div class="video-card" data-category="burn" data-cursor onclick="openModal('L-Xf4Rf8QfU')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/L-Xf4Rf8QfU/maxresdefault.jpg" alt="Crooked Eyes" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">4:22</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">Indie Rock</span>
+              <span class="video-date">3 years ago</span>
+            </div>
+            <h3 class="video-title">Crooked Eyes - Sticky Fingers</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 7,000 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Years - Recent -->
+        <div class="video-card" data-category="burn recent" data-cursor onclick="openModal('mzZWkLELP2k')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/mzZWkLELP2k/maxresdefault.jpg" alt="7 Years" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">4:05</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">Pop Ballad</span>
+              <span class="video-date">5 months ago</span>
+            </div>
+            <h3 class="video-title">7 Years - Lukas Graham</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 588 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Moonlight Over Paris -->
+        <div class="video-card" data-category="burn" data-cursor onclick="openModal('O8nO1YcKUSg')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/O8nO1YcKUSg/maxresdefault.jpg" alt="Moonlight Over Paris" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">3:52</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">OPM Acoustic</span>
+              <span class="video-date">5 months ago</span>
+            </div>
+            <h3 class="video-title">Moonlight Over Paris - Paolo Santos</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 347 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- What You Won't Do For Love -->
+        <div class="video-card" data-category="burn" data-cursor onclick="openModal('Qw-fSrTHycY')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/Qw-fSrTHycY/maxresdefault.jpg" alt="What You Won't Do For Love" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">4:18</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">R&B/Soul</span>
+              <span class="video-date">3 months ago</span>
+            </div>
+            <h3 class="video-title">What You Won't Do For Love - Bobby Caldwell</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 362 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opalite -->
+        <div class="video-card" data-category="burn recent" data-cursor onclick="openModal('XHV3ryCUIRQ')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/XHV3ryCUIRQ/maxresdefault.jpg" alt="Opalite" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">3:35</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">Pop Cover</span>
+              <span class="video-date">1 month ago</span>
+            </div>
+            <h3 class="video-title">Opalite - Taylor Swift</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 274 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE SHADE - Mark Kim -->
+        <div class="video-card" data-category="mark recent" data-cursor onclick="openModal('dQIkRXH3dzM')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/dQIkRXH3dzM/maxresdefault.jpg" alt="THE SHADE" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">3:08</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">Indie Pop</span>
+              <span class="video-date">3 months ago</span>
+            </div>
+            <h3 class="video-title">THE SHADE - Rex Orange County</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 144 views</span>
+              <span class="video-artist">Mark Kim</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fix You - Most Recent -->
+        <div class="video-card" data-category="burn recent" data-cursor onclick="openModal('ooPdi9uN9M8')">
+          <div class="video-thumbnail">
+            <img src="https://img.youtube.com/vi/ooPdi9uN9M8/maxresdefault.jpg" alt="Fix You" loading="lazy">
+            <div class="play-button"></div>
+            <span class="video-duration">4:45</span>
+          </div>
+          <div class="video-info">
+            <div class="video-meta-header">
+              <span class="video-category">Alternative Rock</span>
+              <span class="video-date">12 days ago</span>
+            </div>
+            <h3 class="video-title">Fix You - Coldplay</h3>
+            <div class="video-stats-row">
+              <span class="video-views">▶ 79 views</span>
+              <span class="video-artist">Burn Larido</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clips/Shorts Section -->
+  <section class="clips-section" id="clips">
+    <div class="container">
+      <div class="clips-header">
+        <div>
+          <div class="section-eyebrow">YouTube Shorts</div>
+          <h2 class="section-title mb-0">Quick Moments</h2>
+        </div>
+      </div>
+      
+      <div class="clips-scroll-wrapper">
+        <div class="clips-scroll">
+          <div class="clip-card" data-cursor onclick="openModal('Ugl0x6RalMQ')">
+            <div class="clip-thumbnail">
+              <img src="https://img.youtube.com/vi/Ugl0x6RalMQ/maxresdefault.jpg" alt="I Don't Want To Talk About It" loading="lazy">
+              <div class="clip-play">▶</div>
+            </div>
+            <div class="clip-info">
+              <h4 class="clip-title">I Don't Want To Talk About It</h4>
+              <div class="clip-meta">
+                <span class="clip-views">▶ 1,200 views</span>
+                <span class="clip-type">Short</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="clip-card" data-cursor onclick="openModal('QPlaGWm6K7U')">
+            <div class="clip-thumbnail">
+              <img src="https://img.youtube.com/vi/QPlaGWm6K7U/maxresdefault.jpg" alt="10,000 Hours" loading="lazy">
+              <div class="clip-play">▶</div>
+            </div>
+            <div class="clip-info">
+              <h4 class="clip-title">10,000 Hours</h4>
+              <div class="clip-meta">
+                <span class="clip-views">▶ 818 views</span>
+                <span class="clip-type">Short</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="clip-card" data-cursor onclick="openModal('856eoxcUa3s')">
+            <div class="clip-thumbnail">
+              <img src="https://img.youtube.com/vi/856eoxcUa3s/maxresdefault.jpg" alt="Hirap Kalimutan" loading="lazy">
+              <div class="clip-play">▶</div>
+            </div>
+            <div class="clip-info">
+              <h4 class="clip-title">Hirap Kalimutan</h4>
+              <div class="clip-meta">
+                <span class="clip-views">▶ 209 views</span>
+                <span class="clip-type">Short</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="clip-card" data-cursor onclick="openModal('akAjy7v_ebo')">
+            <div class="clip-thumbnail">
+              <img src="https://img.youtube.com/vi/akAjy7v_ebo/maxresdefault.jpg" alt="Candy Mountains" loading="lazy">
+              <div class="clip-play">▶</div>
+            </div>
+            <div class="clip-info">
+              <h4 class="clip-title">Candy Mountains (Original)</h4>
+              <div class="clip-meta">
+                <span class="clip-views">▶ 265 views</span>
+                <span class="clip-type">Original</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="clip-card" data-cursor onclick="openModal('MX33ragGCdQ')">
+            <div class="clip-thumbnail">
+              <img src="https://img.youtube.com/vi/MX33ragGCdQ/maxresdefault.jpg" alt="Walang Iba" loading="lazy">
+              <div class="clip-play">▶</div>
+            </div>
+            <div class="clip-info">
+              <h4 class="clip-title">Walang Iba - Ezra Band</h4>
+              <div class="clip-meta">
+                <span class="clip-views">▶ 263 views</span>
+                <span class="clip-type">Short</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Originals Section -->
+  <section class="originals-section" id="originals">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Original Music</div>
+        <h2 class="section-title">Cool Flow Originals</h2>
+        <p class="section-subtitle">Beyond covers—authentic compositions from the collective.</p>
+      </div>
+
+      <div class="originals-grid">
+        <div class="original-card reveal" data-cursor>
+          <span class="original-badge">Original Composition</span>
+          <h3 class="original-title">Candy Mountains</h3>
+          <p class="original-desc">
+            An original composition showcasing Cool Flow's songwriting capabilities. 
+            Available in short format on YouTube Shorts, this track represents the 
+            collective's creative output beyond acoustic covers.
+          </p>
+          <div class="original-versions">
+            <span class="original-version" data-cursor onclick="openModal('akAjy7v_ebo')">▶ Watch Short</span>
+            <span class="original-version">🎵 Full Version Soon</span>
+          </div>
+        </div>
+
+        <div class="original-card reveal stagger-1" data-cursor>
+          <span class="original-badge">Multiple Versions</span>
+          <h3 class="original-title">The Answer</h3>
+          <p class="original-desc">
+            Available in multiple arrangements including Official Lyric Video, 
+            Full Band Version, and Acoustic Version. "The Answer" demonstrates 
+            the group's versatility in production and arrangement.
+          </p>
+          <div class="original-versions">
+            <span class="original-version">🎤 Lyric Video</span>
+            <span class="original-version">🎸 Full Band</span>
+            <span class="original-version">🎧 Acoustic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <div class="booking-grid">
+        <div class="booking-content reveal">
+          <div class="section-eyebrow">Availability</div>
+          <h2>Book Cool Flow</h2>
+          <p class="booking-text">
+            Available for bookings at resto bars, weddings, private parties, 
+            and special occasions across Cebu. From intimate acoustic sets to 
+            full-band arrangements, Cool Flow brings professional musicianship 
+            and authentic acoustic sound to your event.
+          </p>
+          
+          <div class="booking-contact">
+            <div class="booking-item" data-cursor>
+              <div class="booking-icon">📞</div>
+              <div class="booking-info">
+                <h4>Call or Text</h4>
+                <a href="tel:09155107130">0915 510 7130</a>
+              </div>
+            </div>
+            
+            <div class="booking-item" data-cursor>
+              <div class="booking-icon">✉</div>
+              <div class="booking-info">
+                <h4>Email</h4>
+                <a href="mailto:coolflow.cebu@gmail.com">coolflow.cebu@gmail.com</a>
+              </div>
+            </div>
+            
+            <div class="booking-item" data-cursor>
+              <div class="booking-icon">f</div>
+              <div class="booking-info">
+                <h4>Facebook</h4>
+                <a href="https://facebook.com/CoolFlow27" target="_blank">facebook.com/CoolFlow27</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-visual reveal stagger-1">
+          <div class="booking-phone">0915 510 7130</div>
+          <div class="booking-label">For bookings and reservations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">COOL FLOW</div>
+          <p class="footer-tagline">"Raw sound. Honest vocals. Intimate sessions from Danao City, Cebu."</p>
+          <div class="footer-socials">
+            <a href="https://youtube.com/@coolflow27" class="footer-social" data-cursor aria-label="YouTube">▶</a>
+            <a href="https://facebook.com/CoolFlow27" class="footer-social" data-cursor aria-label="Facebook">f</a>
+            <a href="#" class="footer-social" data-cursor aria-label="Instagram">IG</a>
+            <a href="#" class="footer-social" data-cursor aria-label="TikTok">♪</a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="footer-heading">Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="#about" class="footer-link" data-cursor>About</a></li>
+            <li><a href="#artists" class="footer-link" data-cursor>Artists</a></li>
+            <li><a href="#videos" class="footer-link" data-cursor>Videos</a></li>
+            <li><a href="#originals" class="footer-link" data-cursor>Originals</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-heading">Content</h4>
+          <ul class="footer-links">
+            <li><a href="#clips" class="footer-link" data-cursor>Shorts</a></li>
+            <li><a href="#" class="footer-link" data-cursor>Covers</a></li>
+            <li><a href="#booking" class="footer-link" data-cursor>Booking</a></li>
+            <li><a href="#" class="footer-link" data-cursor>Press Kit</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-heading">Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link" data-cursor>Privacy</a></li>
+            <li><a href="#" class="footer-link" data-cursor>Terms</a></li>
+            <li><a href="#" class="footer-link" data-cursor>Licensing</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 Cool Flow. All rights reserved.</p>
+        <div class="footer-location">
+          <span>📍</span>
+          <span>Rosemont Hills Montessori College, Danao City, Cebu, Philippines</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Loader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 2500);
+    });
+
+    // Custom Cursor System
+    const cursorMain = document.getElementById('cursorMain');
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorTrail = document.getElementById('cursorTrail');
+    
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+    let dotX = 0, dotY = 0;
+    let trailX = 0, trailY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      // Main cursor (smooth)
+      cursorX += (mouseX - cursorX) * 0.12;
+      cursorY += (mouseY - cursorY) * 0.12;
+      cursorMain.style.left = cursorX + 'px';
+      cursorMain.style.top = cursorY + 'px';
+
+      // Dot (fast)
+      dotX += (mouseX - dotX) * 0.5;
+      dotY += (mouseY - dotY) * 0.5;
+      cursorDot.style.left = dotX + 'px';
+      cursorDot.style.top = dotY + 'px';
+
+      // Trail (medium)
+      trailX += (mouseX - trailX) * 0.25;
+      trailY += (mouseY - trailY) * 0.25;
+      cursorTrail.style.left = trailX + 'px';
+      cursorTrail.style.top = trailY + 'px';
+
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Cursor interactions
+    document.querySelectorAll('[data-cursor]').forEach(el => {
+      el.addEventListener('mouseenter', () => cursorMain.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursorMain.classList.remove('hover'));
+      el.addEventListener('mousedown', () => cursorMain.classList.add('click'));
+      el.addEventListener('mouseup', () => cursorMain.classList.remove('click'));
+    });
+
+    // Navigation
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 100) {
+        navbar.classList.add('visible');
+      } else {
+        navbar.classList.remove('visible');
+      }
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuBtn.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Scroll Reveal
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          if (entry.target.classList.contains('section-header')) {
+            entry.target.classList.add('in-view');
+          }
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal, .section-header').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Video Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const videoCards = document.querySelectorAll('.video-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        videoCards.forEach(card => {
+          const categories = card.dataset.category.split(' ');
+          
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+            setTimeout(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'scale(1)';
+            }, 10);
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+              card.classList.add('hidden');
+            }, 300);
+          }
+        });
+      });
+    });
+
+    // Video Modal
+    function openModal(videoId) {
+      const modal = document.getElementById('videoModal');
+      const iframe = document.getElementById('modalIframe');
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&hd=1`;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(event) {
+      if (event && event.target !== event.currentTarget && !event.target.classList.contains('modal-close')) {
+        return;
+      }
+      const modal = document.getElementById('videoModal');
+      const iframe = document.getElementById('modalIframe');
+      iframe.src = '';
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offsetTop = target.offsetTop - 80;
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // 3D Tilt Effect for Cards
+    document.querySelectorAll('.artist-card, .original-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 25;
+        const rotateY = (centerX - x) / 25;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Parallax Hero
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const heroVideo = document.querySelector('.hero-video');
+      if (heroVideo && scrolled < window.innerHeight) {
+        heroVideo.style.transform = `scale(1.1) translateY(${scrolled * 0.4}px)`;
+      }
+    });
+  </script>
+</body>
+</html>
